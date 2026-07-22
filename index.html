@@ -90,6 +90,43 @@
                     background-position: 0% 100%;
                 }
             }
+            /* Sleeping character animations */
+            .sleep-breathe {
+                transform-origin: center;
+                animation: breathe 3s ease-in-out infinite;
+            }
+            @keyframes breathe {
+                0%,
+                100% {
+                    transform: scaleY(1);
+                }
+                50% {
+                    transform: scaleY(0.94);
+                }
+            }
+            .zzz {
+                opacity: 0;
+                animation: floatZ 4s ease-in-out infinite;
+            }
+            .zzz.z2 {
+                animation-delay: 1.3s;
+            }
+            .zzz.z3 {
+                animation-delay: 2.6s;
+            }
+            @keyframes floatZ {
+                0% {
+                    opacity: 0;
+                    transform: translate(0, 0) scale(0.6);
+                }
+                25% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(10px, -22px) scale(1.1);
+                }
+            }
         </style>
     </head>
     <body
@@ -131,6 +168,97 @@
             <div
                 class="max-w-2xl mx-auto text-center space-y-8 animate-fade-in"
             >
+                <!-- On a Break Banner -->
+                <div class="flex flex-col items-center gap-3">
+                    <!-- Sleeping character (self-contained animated SVG; swap for a .gif in Resources/ if desired) -->
+                    <svg
+                        class="w-24 h-24 md:w-28 md:h-28"
+                        viewBox="0 0 120 120"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <!-- shadow -->
+                        <ellipse
+                            cx="60"
+                            cy="98"
+                            rx="30"
+                            ry="7"
+                            class="fill-gray-200 dark:fill-gray-700"
+                        />
+                        <!-- floating ghost -->
+                        <g class="sleep-breathe">
+                            <path
+                                d="M38 52a22 22 0 0 1 44 0v34c0 3-3 4-5 2l-4-4c-1-1-3-1-4 0l-4 4c-1 1-3 1-4 0l-4-4c-1-1-3-1-4 0l-4 4c-2 2-7 1-7-2z"
+                                class="fill-indigo-300 dark:fill-indigo-400"
+                            />
+                            <path
+                                d="M48 56q4 4 8 0"
+                                stroke="#3730a3"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                fill="none"
+                            />
+                            <path
+                                d="M64 56q4 4 8 0"
+                                stroke="#3730a3"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                fill="none"
+                            />
+                            <circle
+                                cx="60"
+                                cy="66"
+                                r="3"
+                                class="fill-indigo-500 dark:fill-indigo-700"
+                            />
+                        </g>
+                        <!-- floating Zzz -->
+                        <text
+                            class="zzz fill-gray-400 dark:fill-gray-500"
+                            x="82"
+                            y="42"
+                            font-size="12"
+                            font-weight="700"
+                        >
+                            z
+                        </text>
+                        <text
+                            class="zzz z2 fill-gray-400 dark:fill-gray-500"
+                            x="90"
+                            y="36"
+                            font-size="15"
+                            font-weight="700"
+                        >
+                            z
+                        </text>
+                        <text
+                            class="zzz z3 fill-gray-400 dark:fill-gray-500"
+                            x="99"
+                            y="29"
+                            font-size="18"
+                            font-weight="700"
+                        >
+                            Z
+                        </text>
+                    </svg>
+
+                    <!-- Message pill -->
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm md:text-base font-medium bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/50"
+                    >
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"
+                            ></span>
+                            <span
+                                class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"
+                            ></span>
+                        </span>
+                        Taking some time away from hobby development
+                    </div>
+                </div>
+
                 <!-- Profile Picture -->
                 <div class="relative inline-block">
                     <img
